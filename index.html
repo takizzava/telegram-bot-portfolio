@@ -3,118 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Портфолио Telegram-ботов Романа Онюшкина.">
-<title>Telegram-боты · Работы Романа Онюшкина</title>
-<style>
-* { box-sizing: border-box; }
-body { margin: 0; background: #f4f3ec; color: #172723; font: 16px/1.55 system-ui, sans-serif; }
-.wrap { width: min(1050px, calc(100% - 36px)); margin: auto; }
-header, footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 26px 0; }
-header, footer { font-size: 14px; }
-nav { display: flex; gap: 20px; flex-wrap: wrap; }
-a { color: inherit; text-underline-offset: 4px; }
-h1, h2 { line-height: 1.06; letter-spacing: -.05em; }
-h1 { font-size: clamp(48px, 9vw, 110px); margin: 45px 0 28px; }
-h2 { font-size: clamp(36px, 6vw, 65px); margin: 14px 0; }
-.project { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 5vw, 65px); align-items: center; background: #172c27; color: #f4f3ec; padding: clamp(20px, 5vw, 52px); border-radius: 24px; }
-.label { color: #c9f583; font-size: 13px; }
-.description { color: #d5e0d8; margin-bottom: 25px; }
-.demo { background: #e8efe4; color: #172723; border-radius: 16px; padding: 18px; }
-.demo h3 { margin: 0; }
-.demo p { margin: 8px 0; overflow-wrap: anywhere; }
-.demo small { color: #425c4d; }
-.log { min-height: 108px; margin: 14px 0; background: white; padding: 8px 12px; border-radius: 10px; }
-button { font: inherit; font-size: 13px; cursor: pointer; border: 1px solid #96ae98; border-radius: 8px; background: #fff; color: #172723; padding: 8px 10px; }
-button[aria-pressed="true"] { background: #c9f583; border-color: #52752e; }
-.choices { display: flex; flex-wrap: wrap; gap: 7px; }
-footer { margin-top: 24px !important; }
-@media(max-width: 680px) { .project { grid-template-columns: 1fr; } h1 { margin-top: 22px; } }
-
-.jump { margin: 0 0 26px; }
-.jump a { border-bottom: 1px solid #778c82; padding-bottom: 5px; text-decoration: none; }
-.catalog-section { margin-top: clamp(44px, 8vw, 90px); }
-.catalog-section h2 { margin-bottom: 8px; }
-.intro { color: #425c4d; margin: 0 0 24px; }
-.catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
-.card { background: #fff; border: 1px solid #d9e3dc; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; }
-.card h3 { font-size: 23px; line-height: 1.15; margin: 9px 0; letter-spacing: -.025em; }
-.card p { margin: 0 0 14px; }
-.icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #e8efe4; font-size: 21px; margin-bottom: 11px; }
-.area { color: #425c4d; font-size: 14px; }
-.flow { color: #425c4d; }
-.card form { margin-top: auto; background: #e8efe4; border-radius: 13px; padding: 13px; }
-.card label, .card select, .card button, .card output { display: block; width: 100%; }
-.card label, .card select, .card button, .card output { font-size: 14px; }
-.card select { font-family: inherit; border: 1px solid #96ae98; border-radius: 8px; padding: 8px; background: #fff; color: #172723; margin: 6px 0 8px; }
-.card form button { background: #172c27; color: white; border-color: #172c27; }
-.card form button:hover { background: #315347; }
-.card output { margin-top: 10px; min-height: 3.3em; padding: 8px 10px; background: white; border-radius: 8px; }
-</style>
+<meta name="description" content="Интерактивное портфолио Telegram-ботов Романа Онюшкина. Откройте проект и пройдите сценарий в чате.">
+<meta name="theme-color" content="#101513">
+<title>Telegram-боты · Роман Онюшкин</title>
+<link rel="stylesheet" href="studio.css">
+<script src="demos.js" defer></script>
+<script src="studio.js" defer></script>
 </head>
 <body>
-<header class="wrap"><strong>Роман Онюшкин</strong><nav aria-label="Контакты"><a href="https://t.me/terraktorill">Telegram</a><a href="mailto:onuskinroman@gmail.com">Почта</a></nav></header>
-<main class="wrap">
-<h1>Telegram-боты</h1>
-<nav class="jump" aria-label="Разделы"><a href="#fit">Проект FIT Support</a><a href="#demos">Демопроекты</a></nav>
-<article class="project" aria-labelledby="fit">
-<div>
-<span class="label">Проект с открытым кодом</span>
-<h2 id="fit">FIT Support</h2>
-<p class="description">Бот подключён к Chat2Desk. Оператор может найти карточку клиента или конкретное обращение прямо в Telegram. Когда на оператора назначают чат, бот отправляет уведомление. В демо справа можно открыть каждый из трёх сценариев.</p>
-<a href="https://github.com/takizzava/FIT-Support">Код на GitHub</a>
-</div>
-<section class="demo" aria-labelledby="demo-title">
-<h3 id="demo-title">Интерактивный пример</h3>
-<small>Сценарии из проекта на вымышленных данных</small>
-<div class="log" aria-live="polite"><p id="request">Поиск тикета №1042</p><p id="response">Тикет №1042 · Ошибка при входе в личный кабинет.</p></div>
-<div class="choices">
-<button type="button" aria-pressed="true" data-demo="ticket">Найти тикет</button>
-<button type="button" aria-pressed="false" data-demo="client">Найти клиента</button>
-<button type="button" aria-pressed="false" data-demo="assigned">Назначение чата</button>
-</div>
-</section>
-</article>
-
-<section class="catalog-section" id="demos" aria-labelledby="demos-title">
-<h2 id="demos-title">Демопроекты</h2>
-<p class="intro">Интерактивные прототипы. Выберите ситуацию, чтобы увидеть, как бот ответит и что произойдёт дальше.</p>
-<div class="catalog" id="catalog"></div>
-<noscript>Для запуска демопроектов включите JavaScript.</noscript>
-</section>
-<template id="project-template">
-<article class="card">
-<span class="icon" aria-hidden="true"></span>
-<span class="area"></span>
-<h3></h3>
-<p class="problem"></p>
-<p class="flow"></p>
-<form>
-<label><span class="menu-label"></span><select></select></label>
-<button type="submit"></button>
-<output aria-live="polite">Ответ бота появится здесь.</output>
-</form>
-</article>
-</template>
+<header class="wrap header">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">✳</span> Роман Онюшкин</a>
+  <a class="contact" href="https://t.me/terraktorill">Написать в Telegram <span aria-hidden="true">↗</span></a>
+</header>
+<main id="top" class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <div><p class="eyebrow">ПОРТФОЛИО / TELEGRAM</p><h1 id="title">Боты <em>в действии.</em></h1></div>
+    <p class="intro-copy">Откройте проект и пройдите сценарий в чате. У каждого бота свои команды, диалог и результат.</p>
+  </section>
+  <section class="studio" aria-label="Витрина проектов">
+    <nav class="project-picker" aria-label="Выбрать проект">
+      <p class="eyebrow">ПРОЕКТЫ <span>10</span></p>
+      <div class="project-list" id="projects"></div>
+    </nav>
+    <div class="stage" id="stage">
+      <div class="stage-head"><span><i></i> <span id="project-type">Проект с открытым кодом</span></span><span>ЧАТ С БОТОМ</span></div>
+      <div class="stage-body">
+        <div class="case">
+          <p class="case-category" id="area">Техподдержка и Chat2Desk</p>
+          <h2 id="project-title">FIT Support</h2>
+          <p class="problem" id="problem"></p>
+          <details>
+            <summary>Как устроен сценарий</summary>
+            <p id="flow"></p>
+          </details>
+          <a id="source" href="https://github.com/takizzava/FIT-Support">Исходный код <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="device">
+          <div class="phone">
+            <div class="phone-top" aria-hidden="true"><span>9:41</span><span class="lens"></span><span>▮▮▮ ◒</span></div>
+            <div class="chat-head"><span id="avatar" aria-hidden="true">✳</span><div><strong id="chat-title">FIT Support</strong><small>бот</small></div><button type="button" id="reset" title="Начать заново" aria-label="Начать заново">↻</button></div>
+            <div id="messages" class="messages" role="log" aria-label="Сообщения бота" aria-live="polite"></div>
+            <div id="actions" class="actions" aria-label="Команды бота"></div>
+            <div class="home-indicator" aria-hidden="true"></div>
+          </div>
+          <p class="caption">Интерактивная симуляция · вымышленные данные</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <noscript><p>Для запуска интерактивных проектов включите JavaScript.</p></noscript>
 </main>
-<footer class="wrap"><span>Telegram-боты</span><nav aria-label="Связаться"><a href="https://t.me/terraktorill">@terraktorill</a><a href="mailto:onuskinroman@gmail.com">onuskinroman@gmail.com</a></nav></footer>
-<script>
-const scenarios = {
-  ticket: ['Поиск тикета №1042', 'Тикет №1042 · Ошибка при входе в личный кабинет.'],
-  client: ['Поиск клиента «Клиника Север»', 'Клиника Север · Тикет №1042: вход в личный кабинет. Тикет №1058: настройка уведомлений.'],
-  assigned: ['Уведомление оператору', 'Вам назначен новый чат · «Клиника Север».']
-};
-const buttons = document.querySelectorAll('[data-demo]');
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    const [request, response] = scenarios[button.dataset.demo];
-    document.getElementById('request').textContent = request;
-    document.getElementById('response').textContent = response;
-    for (const option of buttons) {
-      option.setAttribute('aria-pressed', String(option === button));
-    }
-  });
-}
-</script>
-<script src="demos.js" defer></script>
+<footer class="wrap footer"><span>Роман Онюшкин</span><nav aria-label="Контакты"><a href="https://t.me/terraktorill">@terraktorill</a><a href="mailto:onuskinroman@gmail.com">onuskinroman@gmail.com</a></nav></footer>
 </body>
 </html>

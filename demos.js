@@ -73,36 +73,3 @@ const projects = [
     results: ['Доступ активен до 30 июня. Одноразовое приглашение создано в демо.', 'Срок доступа истёк. Администратор получит запрос на продление.']
   }
 ];
-
-const catalog = document.querySelector('#catalog');
-const template = document.querySelector('#project-template');
-
-for (const project of projects) {
-  const card = template.content.cloneNode(true);
-  const title = card.querySelector('h3');
-  title.textContent = project.title;
-  card.querySelector('.icon').textContent = project.icon;
-  card.querySelector('.area').textContent = project.area;
-  card.querySelector('.problem').textContent = project.problem;
-  card.querySelector('.flow').textContent = project.flow;
-
-  const select = card.querySelector('select');
-  const menuLabel = card.querySelector('.menu-label');
-  menuLabel.textContent = project.question ?? 'Выберите ситуацию';
-  for (const [index, option] of project.options.entries()) {
-    select.add(new Option(option, index));
-  }
-
-  const form = card.querySelector('form');
-  const output = card.querySelector('output');
-  card.querySelector('button').textContent = project.action;
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    output.textContent = project.results[select.value];
-  });
-  select.addEventListener('change', () => {
-    output.textContent = 'Выбран новый вариант. Запустите сценарий.';
-  });
-  catalog.append(card);
-}
