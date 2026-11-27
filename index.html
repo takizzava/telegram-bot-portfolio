@@ -29,18 +29,39 @@ button[aria-pressed="true"] { background: #c9f583; border-color: #52752e; }
 .choices { display: flex; flex-wrap: wrap; gap: 7px; }
 footer { margin-top: 24px !important; }
 @media(max-width: 680px) { .project { grid-template-columns: 1fr; } h1 { margin-top: 22px; } }
+
+.jump { margin: 0 0 26px; }
+.jump a { border-bottom: 1px solid #778c82; padding-bottom: 5px; text-decoration: none; }
+.catalog-section { margin-top: clamp(44px, 8vw, 90px); }
+.catalog-section h2 { margin-bottom: 8px; }
+.intro { color: #425c4d; margin: 0 0 24px; }
+.catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+.card { background: #fff; border: 1px solid #d9e3dc; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; }
+.card h3 { font-size: 23px; line-height: 1.15; margin: 9px 0; letter-spacing: -.025em; }
+.card p { margin: 0 0 14px; }
+.icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #e8efe4; font-size: 21px; margin-bottom: 11px; }
+.area { color: #425c4d; font-size: 14px; }
+.flow { color: #425c4d; }
+.card form { margin-top: auto; background: #e8efe4; border-radius: 13px; padding: 13px; }
+.card label, .card select, .card button, .card output { display: block; width: 100%; }
+.card label, .card select, .card button, .card output { font-size: 14px; }
+.card select { font-family: inherit; border: 1px solid #96ae98; border-radius: 8px; padding: 8px; background: #fff; color: #172723; margin: 6px 0 8px; }
+.card form button { background: #172c27; color: white; border-color: #172c27; }
+.card form button:hover { background: #315347; }
+.card output { margin-top: 10px; min-height: 3.3em; padding: 8px 10px; background: white; border-radius: 8px; }
 </style>
 </head>
 <body>
 <header class="wrap"><strong>Роман Онюшкин</strong><nav aria-label="Контакты"><a href="https://t.me/terraktorill">Telegram</a><a href="mailto:onuskinroman@gmail.com">Почта</a></nav></header>
 <main class="wrap">
-<h1>Работы</h1>
+<h1>Telegram-боты</h1>
+<nav class="jump" aria-label="Разделы"><a href="#fit">Проект FIT Support</a><a href="#demos">Демопроекты</a></nav>
 <article class="project" aria-labelledby="fit">
 <div>
-<span class="label">Telegram-бот · внутренний инструмент</span>
+<span class="label">Проект с открытым кодом</span>
 <h2 id="fit">FIT Support</h2>
-<p class="description">Бот для команды техподдержки. Операторы ищут клиентов и тикеты Chat2Desk и получают уведомления о назначенных чатах.</p>
-<a href="https://github.com/takizzava/FIT-Support">Код на GitHub ↗</a>
+<p class="description">Бот подключён к Chat2Desk. Оператор может найти карточку клиента или конкретное обращение прямо в Telegram. Когда на оператора назначают чат, бот отправляет уведомление. В демо справа можно открыть каждый из трёх сценариев.</p>
+<a href="https://github.com/takizzava/FIT-Support">Код на GitHub</a>
 </div>
 <section class="demo" aria-labelledby="demo-title">
 <h3 id="demo-title">Интерактивный пример</h3>
@@ -53,6 +74,27 @@ footer { margin-top: 24px !important; }
 </div>
 </section>
 </article>
+
+<section class="catalog-section" id="demos" aria-labelledby="demos-title">
+<h2 id="demos-title">Демопроекты</h2>
+<p class="intro">Интерактивные прототипы. Выберите ситуацию, чтобы увидеть, как бот ответит и что произойдёт дальше.</p>
+<div class="catalog" id="catalog"></div>
+<noscript>Для запуска демопроектов включите JavaScript.</noscript>
+</section>
+<template id="project-template">
+<article class="card">
+<span class="icon" aria-hidden="true"></span>
+<span class="area"></span>
+<h3></h3>
+<p class="problem"></p>
+<p class="flow"></p>
+<form>
+<label><span class="menu-label"></span><select></select></label>
+<button type="submit"></button>
+<output aria-live="polite">Ответ бота появится здесь.</output>
+</form>
+</article>
+</template>
 </main>
 <footer class="wrap"><span>Telegram-боты</span><nav aria-label="Связаться"><a href="https://t.me/terraktorill">@terraktorill</a><a href="mailto:onuskinroman@gmail.com">onuskinroman@gmail.com</a></nav></footer>
 <script>
@@ -73,5 +115,6 @@ for (const button of buttons) {
   });
 }
 </script>
+<script src="demos.js" defer></script>
 </body>
 </html>
